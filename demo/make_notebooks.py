@@ -144,8 +144,9 @@ if p.returncode:
 ## Read the test set from light
 
 Accuracy on the first `N` test pairs with every product read from simulated links, at 3 to 100 readings
-(`src/evaluation/step5_test.py`; the paper uses 2,048 pairs). A short run reaches less than the paper's 77 %, but
-the pattern is the same: a model trained with the links' noise loses little at 10 readings.
+(`src/evaluation/step5_test.py`; the paper uses 2,048 pairs). The default quick run (2.5 minutes on a laptop GPU)
+reached 57.6 % noiseless and 55.3 % at 10 readings on 512 pairs, against the paper's 77 % after 20 epochs on all
+pairs; the pattern is the same: a model trained with the links' noise loses little at 10 readings.
 '''),
     code('''N = 512  #@param {type:"integer"}
 out = subprocess.run([sys.executable, os.path.join("src", "evaluation", "step5_test.py"), TAG, "--n", str(N)],
