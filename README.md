@@ -38,7 +38,7 @@ $\alpha = \arg a$ and $\beta = -\arg b$, its two outcomes satisfy
 
 ```math
 \langle m\,m'\rangle = -c\,\cos(\arg a-\arg b), \qquad
-\mathrm{Re}(a\bar b) \approx = -\frac{|a|\,|b|}{c}\,\frac1n\sum_{k=1}^{n} m_k\,m'_k ,
+\mathrm{Re}(a\bar b) \approx -\frac{|a|\,|b|}{c}\,\frac1n\sum_{k=1}^{n} m_k\,m'_k ,
 ```
 
 with $c$ the link's known strength. The data enter only as detector angles: no gate and no feedforward. The computer
