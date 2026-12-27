@@ -13,9 +13,11 @@ if os.path.exists("homodyne.py"):
     ROOT = ".."
 elif os.path.exists("demo/homodyne.py"):
     ROOT = "."
+elif os.path.exists("homodyne-transformer/.git"):      # a runtime that already has the code: bring it up to date
+    subprocess.run(["git", "-C", "homodyne-transformer", "pull", "-q"], check=True)
+    ROOT = "homodyne-transformer"
 else:
-    if not os.path.exists("homodyne-transformer/.git"):
-        subprocess.run(["git", "clone", "-q", "--depth", "1", "https://github.com/stein-research/homodyne-transformer"], check=True)
+    subprocess.run(["git", "clone", "-q", "--depth", "1", "https://github.com/stein-research/homodyne-transformer"], check=True)
     ROOT = "homodyne-transformer"
 ROOT = os.path.abspath(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "demo"))
