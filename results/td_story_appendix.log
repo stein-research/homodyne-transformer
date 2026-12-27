@@ -1,0 +1,45 @@
+### prompt=[Once upon a time, there was a little] model=words_td_n40_s0 shots=0
+--- words_td_n40_s0, sample 1
+Once upon a time, there was a little boy named Tim. He had a big, red car. Tim loved to ride it as he walked. It was a number! Tim was very happy to see it.
+One day, a little boy named Tim went to the park. He saw
+### prompt=[Once upon a time, there was a little] model=words_td_n40_s0 shots=10
+--- words_td_n40_s0, sample 1, links 10 readings
+Once upon a time, there was a little boy named Tim. He had a cat. Tim was very lucky. One day, Tim was playing with his long, dark. He was very sad.
+Tim said, "Tim, where a big cat." Tim said, another dog,
+### prompt=[Once upon a time, there was a little] model=words_td_s0 shots=10
+--- words_td_s0, sample 1, links 10 readings
+Once upon a time, there was a little dog. Lou had many friends. They played catch holes, leaves, and talked all his friend, a big shadow, a dog named Max had,, Peter, and her shadow played. They ran after a big tent for a while another house next
+### prompt=[Once upon a time, there was a little] model=words_tdrope_n40_s0 shots=10
+--- words_tdrope_n40_s0, sample 1, links 10 readings
+Once upon a time, there was a little boy named Tim. He had a big, impressive toy. One day, he wanted to help his friend Sam.
+Tim took the toy pistol everywhere there. He said, "Look at a big bag, Tim! Why are you going to my
+### prompt=[One day, Lily found a] model=words_td_n40_s0 shots=0
+--- words_td_n40_s0, sample 1
+One day, Lily found a stranger. It was a wild place where it was. Lily was very scared. She pushed the stranger and tried to get the stranger. But the stranger was too small. Lily was scared. She thought maybe the stranger was hiding.
+Lily had an
+### prompt=[One day, Lily found a] model=words_td_n40_s0 shots=10
+--- words_td_n40_s0, sample 1, links 10 readings
+One day, Lily found a stranger. Lily had a note on the ground. Lily wanted to mail him too. So, she put the note on her letter in the box. She picked it up her treasure and said, "Ouch! You can't fix my heart." The
+### prompt=[One day, Lily found a] model=words_td_s0 shots=10
+--- words_td_s0, sample 1, links 10 readings
+One day, Lily found a little restaurant in the big cream. She knew what was! It was inside up a cool things and made a fun spot. She decided to get a lot. She wanted her treasure, but a lot of a new house. Max picked another day to
+### prompt=[One day, Lily found a] model=words_tdrope_n40_s0 shots=10
+--- words_tdrope_n40_s0, sample 1, links 10 readings
+One day, Lily found a stranger. It was her name. Lily was sad.
+Lily said, "I can help! But I also want to show her a story. You will be a gift for your food." Her parent smiled and said, "I have my
+### prompt=[Tom and his dog went to the park.] model=words_td_n40_s0 shots=0
+--- words_td_n40_s0, sample 1
+Tom and his dog went to the park. They saw their cars and cars and cars. They had a lot of blocks. The dog watched and made them very happy. Tom felt sad. He was happy that his mom was not happy. <eos>
+### prompt=[Tom and his dog went to the park.] model=words_td_n40_s0 shots=10
+--- words_td_n40_s0, sample 1, links 10 readings
+Tom and his dog went to the park. They wanted to play with the ball too.
+"Hello!" Tom says. "What are you doing?" Tom Tom asks. "Can we play with the ball?"
+"No, cat." Why are you careless, dog
+### prompt=[Tom and his dog went to the park.] model=words_td_s0 shots=10
+--- words_td_s0, sample 1, links 10 readings
+Tom and his dog went to the park.
+The dog barked, chasing him, and out the bear. Lily and wagged its tears watched Spot and fell down. They both down took the cat away. Both of the dog wagged at a kind bag of Lily. It was not careless. It
+### prompt=[Tom and his dog went to the park.] model=words_tdrope_n40_s0 shots=10
+--- words_tdrope_n40_s0, sample 1, links 10 readings
+Tom and his dog went to the park. They played in the park. They were having a lot of fun.
+After a while the walk, Tom saw a number! "Look shooting a carrot. The carrot is bigger than happy. Tom and Lily. They both laughed. They laughed and

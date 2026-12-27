@@ -1,0 +1,16 @@
+{
+ "what": "train",
+ "tag": "words_tdrope_n40_s2",
+ "shots": 40,
+ "both": false,
+ "rope": true,
+ "n_train": 1000000,
+ "seed": 2,
+ "lr": 0.032,
+ "batch": 64,
+ "n": 2000,
+ "model": "born-x8x2:m4,t16,x1,r16,p2",
+ "test_acc": 0.485265625,
+ "test_ppl": 10.217339572103734,
+ "seconds": 4509.394268274307
+}

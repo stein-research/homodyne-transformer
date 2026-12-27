@@ -1,0 +1,314 @@
+{
+ "tag": "words_born-softlimit_s0",
+ "windows": 100,
+ "positions": 12800,
+ "gain": 0.1882884591010239,
+ "rows": {
+  "exact softmax": {
+   "accuracy": 0.491796875,
+   "covered": 1.0,
+   "ppl_covered": 9.758209520866709,
+   "tv_to_softmax": 5.214039077790518e-17
+  },
+  "n-pass 1": {
+   "accuracy": 0.429765625,
+   "covered": 1.0,
+   "ppl_covered": 665.3256288019593,
+   "tv_to_softmax": 0.9111819184432612
+  },
+  "n-pass 2": {
+   "accuracy": 0.47078125,
+   "covered": 1.0,
+   "ppl_covered": 110.51612349881036,
+   "tv_to_softmax": 0.8032807041128313
+  },
+  "n-pass 4": {
+   "accuracy": 0.48484375,
+   "covered": 1.0,
+   "ppl_covered": 28.956655315333965,
+   "tv_to_softmax": 0.6032718537855624
+  },
+  "n-pass 8": {
+   "accuracy": 0.488671875,
+   "covered": 1.0,
+   "ppl_covered": 14.652754143919086,
+   "tv_to_softmax": 0.37367168130237355
+  },
+  "n-pass 16": {
+   "accuracy": 0.491875,
+   "covered": 1.0,
+   "ppl_covered": 11.13091490705285,
+   "tv_to_softmax": 0.20347922620364003
+  },
+  "n-pass 64": {
+   "accuracy": 0.491796875,
+   "covered": 1.0,
+   "ppl_covered": 9.869382279114001,
+   "tv_to_softmax": 0.05303899290364948
+  },
+  "squeeze cap 5 dB": {
+   "accuracy": 0.491796875,
+   "covered": 0.6446875,
+   "ppl_covered": 1.638597592530697,
+   "tv_to_softmax": 0.3607100945422948
+  },
+  "squeeze cap 10 dB": {
+   "accuracy": 0.491796875,
+   "covered": 0.7703125,
+   "ppl_covered": 2.635588378523829,
+   "tv_to_softmax": 0.23785420690772333
+  },
+  "squeeze cap 15 dB": {
+   "accuracy": 0.491796875,
+   "covered": 0.85765625,
+   "ppl_covered": 3.88940867406134,
+   "tv_to_softmax": 0.14878272982739826
+  },
+  "squeeze cap 20 dB": {
+   "accuracy": 0.491796875,
+   "covered": 0.912734375,
+   "ppl_covered": 5.17607412588246,
+   "tv_to_softmax": 0.08952742038029618
+  },
+  "squeeze cap 30 dB": {
+   "accuracy": 0.491796875,
+   "covered": 0.968671875,
+   "ppl_covered": 7.372180818483834,
+   "tv_to_softmax": 0.029882646796607792
+  },
+  "squeeze cap 40 dB": {
+   "accuracy": 0.491796875,
+   "covered": 0.989921875,
+   "ppl_covered": 8.747505469429585,
+   "tv_to_softmax": 0.00935093917367984
+  },
+  "squeeze 20 dB, 10 shots": {
+   "accuracy": 0.475859375,
+   "covered": 0.912734375,
+   "ppl_covered": 5.5482106762113546,
+   "tv_to_softmax": 0.17448495103302528
+  },
+  "squeeze 20 dB, 100 shots": {
+   "accuracy": 0.489453125,
+   "covered": 0.912734375,
+   "ppl_covered": 5.237072560999221,
+   "tv_to_softmax": 0.10484450220175322
+  },
+  "squeeze 20 dB, 1000 shots": {
+   "accuracy": 0.490546875,
+   "covered": 0.912734375,
+   "ppl_covered": 5.208850512455454,
+   "tv_to_softmax": 0.09144143259126082
+  },
+  "squeeze 20 dB, 10000 shots": {
+   "accuracy": 0.491953125,
+   "covered": 0.912734375,
+   "ppl_covered": 5.203812809701444,
+   "tv_to_softmax": 0.0898690465612974
+  },
+  "squeeze 20 dB, 1 steps": {
+   "accuracy": 0.491796875,
+   "covered": 0.912734375,
+   "ppl_covered": 5.202992743052852,
+   "tv_to_softmax": 0.08971923662635961
+  },
+  "squeeze 20 dB, 1 steps, subtracted": {
+   "accuracy": 0.491796875,
+   "covered": 0.912734375,
+   "ppl_covered": 5.17607412588246,
+   "tv_to_softmax": 0.08952742038029618
+  },
+  "squeeze 20 dB, 4 steps": {
+   "accuracy": 0.491796875,
+   "covered": 0.912734375,
+   "ppl_covered": 5.323177300779289,
+   "tv_to_softmax": 0.11606736871669768
+  },
+  "squeeze 20 dB, 4 steps, subtracted": {
+   "accuracy": 0.491796875,
+   "covered": 0.912734375,
+   "ppl_covered": 5.176074125882462,
+   "tv_to_softmax": 0.08952742038029618
+  },
+  "squeeze 20 dB, 16 steps": {
+   "accuracy": 0.491796875,
+   "covered": 0.912734375,
+   "ppl_covered": 5.477007406860322,
+   "tv_to_softmax": 0.15533891194153934
+  },
+  "squeeze 20 dB, 16 steps, subtracted": {
+   "accuracy": 0.491796875,
+   "covered": 0.912734375,
+   "ppl_covered": 5.17607412588246,
+   "tv_to_softmax": 0.08952742038029618
+  },
+  "squeeze 20 dB, 1 steps, 1000 shots, subtracted": {
+   "accuracy": 0.49171875,
+   "covered": 0.912734375,
+   "ppl_covered": 5.1799478983263665,
+   "tv_to_softmax": 0.09073834829681238
+  },
+  "squeeze 20 dB, 4 steps, 1000 shots, subtracted": {
+   "accuracy": 0.4903125,
+   "covered": 0.912734375,
+   "ppl_covered": 5.179833078485759,
+   "tv_to_softmax": 0.09295342612871872
+  },
+  "squeeze 20 dB, 16 steps, 1000 shots, subtracted": {
+   "accuracy": 0.491484375,
+   "covered": 0.912734375,
+   "ppl_covered": 7.046549429294984,
+   "tv_to_softmax": 0.11252157545890301
+  },
+  "squeeze 10 dB, angle error 1 mrad": {
+   "accuracy": 0.491875,
+   "covered": 0.7703125,
+   "ppl_covered": 2.6357229646488998,
+   "tv_to_softmax": 0.23785460082619664
+  },
+  "squeeze 10 dB, angle error 1 mrad, 1000 shots": {
+   "accuracy": 0.492734375,
+   "covered": 0.7703125,
+   "ppl_covered": 2.638035513471258,
+   "tv_to_softmax": 0.23800712607806063
+  },
+  "squeeze 10 dB, angle error 3 mrad": {
+   "accuracy": 0.491171875,
+   "covered": 0.7703125,
+   "ppl_covered": 2.635982761623301,
+   "tv_to_softmax": 0.23786187041056675
+  },
+  "squeeze 10 dB, angle error 3 mrad, 1000 shots": {
+   "accuracy": 0.49265625,
+   "covered": 0.7703125,
+   "ppl_covered": 2.639559958289601,
+   "tv_to_softmax": 0.23803224095266365
+  },
+  "squeeze 10 dB, angle error 10 mrad": {
+   "accuracy": 0.49015625,
+   "covered": 0.7703125,
+   "ppl_covered": 2.6388139095136793,
+   "tv_to_softmax": 0.23808299076222803
+  },
+  "squeeze 10 dB, angle error 10 mrad, 1000 shots": {
+   "accuracy": 0.492421875,
+   "covered": 0.7703125,
+   "ppl_covered": 2.6399201971738218,
+   "tv_to_softmax": 0.23833578908481393
+  },
+  "squeeze 20 dB, angle error 1 mrad": {
+   "accuracy": 0.491171875,
+   "covered": 0.912734375,
+   "ppl_covered": 5.176813582138181,
+   "tv_to_softmax": 0.08958499689350913
+  },
+  "squeeze 20 dB, angle error 1 mrad, 1000 shots": {
+   "accuracy": 0.491796875,
+   "covered": 0.912734375,
+   "ppl_covered": 5.1796099877143895,
+   "tv_to_softmax": 0.09090146263626454
+  },
+  "squeeze 20 dB, angle error 3 mrad": {
+   "accuracy": 0.4928125,
+   "covered": 0.912734375,
+   "ppl_covered": 5.176801059751959,
+   "tv_to_softmax": 0.09060809156443116
+  },
+  "squeeze 20 dB, angle error 3 mrad, 1000 shots": {
+   "accuracy": 0.491953125,
+   "covered": 0.912734375,
+   "ppl_covered": 5.1841169128218505,
+   "tv_to_softmax": 0.09212612310473896
+  },
+  "squeeze 20 dB, angle error 10 mrad": {
+   "accuracy": 0.489921875,
+   "covered": 0.912734375,
+   "ppl_covered": 5.208830796982078,
+   "tv_to_softmax": 0.10332968449196757
+  },
+  "squeeze 20 dB, angle error 10 mrad, 1000 shots": {
+   "accuracy": 0.490078125,
+   "covered": 0.912734375,
+   "ppl_covered": 5.2063270950026475,
+   "tv_to_softmax": 0.10450025813546944
+  },
+  "squeeze 30 dB, angle error 1 mrad": {
+   "accuracy": 0.490390625,
+   "covered": 0.968671875,
+   "ppl_covered": 7.374350059432519,
+   "tv_to_softmax": 0.034213167032253036
+  },
+  "squeeze 30 dB, angle error 1 mrad, 1000 shots": {
+   "accuracy": 0.492421875,
+   "covered": 0.968671875,
+   "ppl_covered": 7.377651374236441,
+   "tv_to_softmax": 0.038226034094014115
+  },
+  "squeeze 30 dB, angle error 3 mrad": {
+   "accuracy": 0.48984375,
+   "covered": 0.968671875,
+   "ppl_covered": 7.403545415028893,
+   "tv_to_softmax": 0.053677724542881756
+  },
+  "squeeze 30 dB, angle error 3 mrad, 1000 shots": {
+   "accuracy": 0.490625,
+   "covered": 0.968671875,
+   "ppl_covered": 7.401702417291757,
+   "tv_to_softmax": 0.056159162842619396
+  },
+  "squeeze 30 dB, angle error 10 mrad": {
+   "accuracy": 0.474765625,
+   "covered": 0.968671875,
+   "ppl_covered": 7.926542692613473,
+   "tv_to_softmax": 0.13933504084790882
+  },
+  "squeeze 30 dB, angle error 10 mrad, 1000 shots": {
+   "accuracy": 0.475078125,
+   "covered": 0.968671875,
+   "ppl_covered": 7.979859560011922,
+   "tv_to_softmax": 0.14062720468013126
+  },
+  "squeeze 40 dB, angle error 1 mrad": {
+   "accuracy": 0.486640625,
+   "covered": 0.989921875,
+   "ppl_covered": 8.802981251082993,
+   "tv_to_softmax": 0.04209866243625343
+  },
+  "squeeze 40 dB, angle error 1 mrad, 1000 shots": {
+   "accuracy": 0.4871875,
+   "covered": 0.989921875,
+   "ppl_covered": 8.795724916392382,
+   "tv_to_softmax": 0.04475954401921462
+  },
+  "squeeze 40 dB, angle error 3 mrad": {
+   "accuracy": 0.4753125,
+   "covered": 0.989921875,
+   "ppl_covered": 9.399600476195092,
+   "tv_to_softmax": 0.12162853536359437
+  },
+  "squeeze 40 dB, angle error 3 mrad, 1000 shots": {
+   "accuracy": 0.477265625,
+   "covered": 0.989921875,
+   "ppl_covered": 9.334048484392074,
+   "tv_to_softmax": 0.12394222721323306
+  },
+  "squeeze 40 dB, angle error 10 mrad": {
+   "accuracy": 0.4140625,
+   "covered": 0.989921875,
+   "ppl_covered": 18.28190173139195,
+   "tv_to_softmax": 0.3519148986659089
+  },
+  "squeeze 40 dB, angle error 10 mrad, 1000 shots": {
+   "accuracy": 0.416953125,
+   "covered": 0.989921875,
+   "ppl_covered": 18.404796928255344,
+   "tv_to_softmax": 0.3535083264799715
+  }
+ },
+ "mass_within_dB": {
+  "5": 0.6770837763723208,
+  "10": 0.8075840978057116,
+  "20": 0.9390895419813424,
+  "40": 0.9940426778598388
+ }
+}

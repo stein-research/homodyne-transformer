@@ -1,0 +1,6 @@
+esnli_NativeBorn-n40links-ap-pr_b2_s1_e20: noiseless 0.7754
+  links shots    3: accuracy 0.713 same 0.799 |dP| 0.198
+  links shots   10: accuracy 0.750 same 0.901 |dP| 0.099
+  links shots   20: accuracy 0.760 same 0.933 |dP| 0.068
+  links shots   40: accuracy 0.772 same 0.955 |dP| 0.048
+  links shots  100: accuracy 0.776 same 0.974 |dP| 0.030

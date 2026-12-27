@@ -1,0 +1,4 @@
+words_tdrope_n40_s2: noiseless acc 0.4866 ppl 10.12
+  links shots   10: acc 0.4324 ppl 13.98
+  links shots   40: acc 0.4744 ppl 10.84
+  links shots  100: acc 0.4821 ppl 10.39

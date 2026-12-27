@@ -1,0 +1,41 @@
+{
+ "tag": "esnli_NativeBorn-n40links-ap-pr_b2_s0_e20",
+ "products": {
+  "attention": 53824,
+  "mlp": 9860,
+  "readout": 38976
+ },
+ "law_check": {
+  "products": 300,
+  "shots": 2000,
+  "links_per_circuit": 10,
+  "z_of_mean": {
+   "mean": -0.017467126583709736,
+   "sd": 0.8987451376666586,
+   "frac_abs_gt_3": 0.0
+  },
+  "variance_ratio": {
+   "median": 0.9945895016508445,
+   "q05": 0.894987440614807,
+   "q95": 1.1341460850172835
+  },
+  "covariance_ratio_median": 0.9991238842543921,
+  "ten_readings": {
+   "ks": 0.003933333333333344,
+   "ks_5pc": 0.007851963660978912,
+   "n": 60000,
+   "skew_sf": 0.00864392612437265,
+   "skew_law": 0.0459161569480932
+  }
+ },
+ "program": {
+  "macronodes": 207454,
+  "steps": 2054,
+  "links": 102660,
+  "bytes": 6371899,
+  "rebuilt_rel_err": 1.563853755837649e-16,
+  "time_one_reading_ms": 2.0745400000000003,
+  "time_ten_readings_ms": 20.7454,
+  "build_s": 2.104632616043091
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "what": "train",
+ "tag": "words_tdboth_n40_s2",
+ "shots": 40,
+ "both": true,
+ "n_train": 1000000,
+ "seed": 2,
+ "lr": 0.032,
+ "batch": 64,
+ "n": 2000,
+ "model": "born-x8x2:m4,t16,x1,r16,p2",
+ "test_acc": 0.482,
+ "test_ppl": 10.352080828916057,
+ "seconds": 6921.291226863861
+}

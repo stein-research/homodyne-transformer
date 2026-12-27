@@ -1,0 +1,10 @@
+z sd 1.018 mean 0.056 n 400
+  attention 211 0.968
+  mlp 40 1.063
+  readout 149 1.039
+sd of circuit means of z (expect 1/sqrt(10)=0.316 if independent): 0.326
+lag-1 autocorr of shots: mean 0.0017 (expect 0, se 0.0016 )
+cross-link corr of first outcomes in a shot: mean 0.0002 max |.| 0.0147
+m1 var / v: 1.0017
+
+[exited with code 0]

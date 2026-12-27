@@ -1,0 +1,6 @@
+esnli_NativeBorn-n40links-ap-pr_b2_s0_e20, test pair 0 (28 tokens): this church choir sings to the masses as they sing joyous songs from the book at a church . <sep> the church has cracks in the ceiling .
+noiseless P [0.0239 0.0149 0.9612] label 1
+  attention: 53824 products
+  mlp: 9860 products
+  readout: 38976 products
+  all: 102660 products

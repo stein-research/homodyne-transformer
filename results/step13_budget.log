@@ -1,0 +1,150 @@
+one 0 3 1 0.7031
+one 0 3 2 0.6919
+one 0 3 3 0.6929
+one 0 10 1 0.7607
+one 0 10 2 0.7573
+one 0 10 3 0.7520
+one 0 20 1 0.7690
+one 0 20 2 0.7617
+one 0 20 3 0.7598
+one 0 40 1 0.7729
+one 0 40 2 0.7656
+one 0 40 3 0.7627
+one 0 100 1 0.7720
+one 0 100 2 0.7705
+one 0 100 3 0.7681
+one_equal 0 3 1 0.7251
+one_equal 0 3 2 0.7266
+one_equal 0 3 3 0.7173
+one_equal 0 10 1 0.7651
+one_equal 0 10 2 0.7573
+one_equal 0 10 3 0.7593
+one_equal 0 20 1 0.7729
+one_equal 0 20 2 0.7617
+one_equal 0 20 3 0.7622
+one_equal 0 40 1 0.7720
+one_equal 0 40 2 0.7651
+one_equal 0 40 3 0.7646
+one_equal 0 100 1 0.7686
+one_equal 0 100 2 0.7710
+one_equal 0 100 3 0.7695
+one 1 3 1 0.7129
+one 1 3 2 0.6997
+one 1 3 3 0.7007
+one 1 10 1 0.7500
+one 1 10 2 0.7632
+one 1 10 3 0.7515
+one 1 20 1 0.7603
+one 1 20 2 0.7764
+one 1 20 3 0.7583
+one 1 40 1 0.7725
+one 1 40 2 0.7773
+one 1 40 3 0.7725
+one 1 100 1 0.7764
+one 1 100 2 0.7803
+one 1 100 3 0.7773
+one_equal 1 3 1 0.7358
+one_equal 1 3 2 0.7314
+one_equal 1 3 3 0.7261
+one_equal 1 10 1 0.7588
+one_equal 1 10 2 0.7705
+one_equal 1 10 3 0.7603
+one_equal 1 20 1 0.7690
+one_equal 1 20 2 0.7764
+one_equal 1 20 3 0.7700
+one_equal 1 40 1 0.7725
+one_equal 1 40 2 0.7798
+one_equal 1 40 3 0.7769
+one_equal 1 100 1 0.7759
+one_equal 1 100 2 0.7808
+one_equal 1 100 3 0.7764
+one 2 3 1 0.6846
+one 2 3 2 0.7021
+one 2 3 3 0.6836
+one 2 10 1 0.7490
+one 2 10 2 0.7515
+one 2 10 3 0.7480
+one 2 20 1 0.7578
+one 2 20 2 0.7622
+one 2 20 3 0.7554
+one 2 40 1 0.7646
+one 2 40 2 0.7676
+one 2 40 3 0.7622
+one 2 100 1 0.7661
+one 2 100 2 0.7720
+one 2 100 3 0.7637
+one_equal 2 3 1 0.7031
+one_equal 2 3 2 0.7148
+one_equal 2 3 3 0.7158
+one_equal 2 10 1 0.7520
+one_equal 2 10 2 0.7534
+one_equal 2 10 3 0.7515
+one_equal 2 20 1 0.7617
+one_equal 2 20 2 0.7656
+one_equal 2 20 3 0.7607
+one_equal 2 40 1 0.7646
+one_equal 2 40 2 0.7656
+one_equal 2 40 3 0.7632
+one_equal 2 100 1 0.7676
+one_equal 2 100 2 0.7695
+one_equal 2 100 3 0.7656
+two 0 3 1 0.7002
+two 0 3 2 0.6953
+two 0 3 3 0.7007
+two 0 10 1 0.7559
+two 0 10 2 0.7529
+two 0 10 3 0.7510
+two 0 20 1 0.7598
+two 0 20 2 0.7715
+two 0 20 3 0.7676
+two 0 40 1 0.7695
+two 0 40 2 0.7783
+two 0 40 3 0.7739
+two 0 100 1 0.7759
+two 0 100 2 0.7803
+two 0 100 3 0.7798
+two 1 3 1 0.7056
+two 1 3 2 0.6982
+two 1 3 3 0.7021
+two 1 10 1 0.7656
+two 1 10 2 0.7646
+two 1 10 3 0.7710
+two 1 20 1 0.7793
+two 1 20 2 0.7808
+two 1 20 3 0.7822
+two 1 40 1 0.7876
+two 1 40 2 0.7861
+two 1 40 3 0.7856
+two 1 100 1 0.7891
+two 1 100 2 0.7930
+two 1 100 3 0.7900
+two 2 3 1 0.6978
+two 2 3 2 0.6875
+two 2 3 3 0.6909
+two 2 10 1 0.7617
+two 2 10 2 0.7510
+two 2 10 3 0.7554
+two 2 20 1 0.7700
+two 2 20 2 0.7603
+two 2 20 3 0.7681
+two 2 40 1 0.7754
+two 2 40 2 0.7705
+two 2 40 3 0.7744
+two 2 100 1 0.7798
+two 2 100 2 0.7764
+two 2 100 3 0.7808
+one_n3 {'mean': 69.68, 'sd_seeds': 0.72, 'sd_draws': 0.8}
+one_n10 {'mean': 75.37, 'sd_seeds': 0.37, 'sd_draws': 0.45}
+one_n20 {'mean': 76.23, 'sd_seeds': 0.34, 'sd_draws': 0.61}
+one_n40 {'mean': 76.87, 'sd_seeds': 0.48, 'sd_draws': 0.36}
+one_n100 {'mean': 77.18, 'sd_seeds': 0.56, 'sd_draws': 0.28}
+one_equal_n3 {'mean': 72.18, 'sd_seeds': 1.0, 'sd_draws': 0.56}
+one_equal_n10 {'mean': 75.87, 'sd_seeds': 0.57, 'sd_draws': 0.38}
+one_equal_n20 {'mean': 76.67, 'sd_seeds': 0.47, 'sd_draws': 0.43}
+one_equal_n40 {'mean': 76.94, 'sd_seeds': 0.62, 'sd_draws': 0.3}
+one_equal_n100 {'mean': 77.16, 'sd_seeds': 0.53, 'sd_draws': 0.2}
+two_n3 {'mean': 69.76, 'sd_seeds': 0.51, 'sd_draws': 0.4}
+two_n10 {'mean': 75.88, 'sd_seeds': 0.73, 'sd_draws': 0.38}
+two_n20 {'mean': 77.11, 'sd_seeds': 0.84, 'sd_draws': 0.42}
+two_n40 {'mean': 77.79, 'sd_seeds': 0.74, 'sd_draws': 0.27}
+two_n100 {'mean': 78.28, 'sd_seeds': 0.69, 'sd_draws': 0.22}

@@ -1,0 +1,4 @@
+words_td_s2: noiseless acc 0.4952 ppl 9.65
+  links shots   10: acc 0.2842 ppl 39.09
+  links shots   40: acc 0.4370 ppl 13.20
+  links shots  100: acc 0.4727 ppl 10.85

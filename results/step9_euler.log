@@ -1,0 +1,55 @@
+words_born-softlimit_s0: 100 windows, 12800 positions, g = 0.19, logits' spread below
+  exact softmax                                    acc 0.4918  target read 1.000  ppl there   9.758  TV to softmax 0.000
+  n-pass 1                                         acc 0.4298  target read 1.000  ppl there 665.326  TV to softmax 0.911
+  n-pass 2                                         acc 0.4708  target read 1.000  ppl there 110.516  TV to softmax 0.803
+  n-pass 4                                         acc 0.4848  target read 1.000  ppl there  28.957  TV to softmax 0.603
+  n-pass 8                                         acc 0.4887  target read 1.000  ppl there  14.653  TV to softmax 0.374
+  n-pass 16                                        acc 0.4919  target read 1.000  ppl there  11.131  TV to softmax 0.203
+  n-pass 64                                        acc 0.4918  target read 1.000  ppl there   9.869  TV to softmax 0.053
+  squeeze cap 5 dB                                 acc 0.4918  target read 0.645  ppl there   1.639  TV to softmax 0.361
+  squeeze cap 10 dB                                acc 0.4918  target read 0.770  ppl there   2.636  TV to softmax 0.238
+  squeeze cap 15 dB                                acc 0.4918  target read 0.858  ppl there   3.889  TV to softmax 0.149
+  squeeze cap 20 dB                                acc 0.4918  target read 0.913  ppl there   5.176  TV to softmax 0.090
+  squeeze cap 30 dB                                acc 0.4918  target read 0.969  ppl there   7.372  TV to softmax 0.030
+  squeeze cap 40 dB                                acc 0.4918  target read 0.990  ppl there   8.748  TV to softmax 0.009
+  squeeze 20 dB, 10 shots                          acc 0.4759  target read 0.913  ppl there   5.548  TV to softmax 0.174
+  squeeze 20 dB, 100 shots                         acc 0.4895  target read 0.913  ppl there   5.237  TV to softmax 0.105
+  squeeze 20 dB, 1000 shots                        acc 0.4905  target read 0.913  ppl there   5.209  TV to softmax 0.091
+  squeeze 20 dB, 10000 shots                       acc 0.4920  target read 0.913  ppl there   5.204  TV to softmax 0.090
+  squeeze 20 dB, 1 steps                           acc 0.4918  target read 0.913  ppl there   5.203  TV to softmax 0.090
+  squeeze 20 dB, 1 steps, subtracted               acc 0.4918  target read 0.913  ppl there   5.176  TV to softmax 0.090
+  squeeze 20 dB, 4 steps                           acc 0.4918  target read 0.913  ppl there   5.323  TV to softmax 0.116
+  squeeze 20 dB, 4 steps, subtracted               acc 0.4918  target read 0.913  ppl there   5.176  TV to softmax 0.090
+  squeeze 20 dB, 16 steps                          acc 0.4918  target read 0.913  ppl there   5.477  TV to softmax 0.155
+  squeeze 20 dB, 16 steps, subtracted              acc 0.4918  target read 0.913  ppl there   5.176  TV to softmax 0.090
+  squeeze 20 dB, 1 steps, 1000 shots, subtracted   acc 0.4917  target read 0.913  ppl there   5.180  TV to softmax 0.091
+  squeeze 20 dB, 4 steps, 1000 shots, subtracted   acc 0.4903  target read 0.913  ppl there   5.180  TV to softmax 0.093
+  squeeze 20 dB, 16 steps, 1000 shots, subtracted  acc 0.4915  target read 0.913  ppl there   7.047  TV to softmax 0.113
+  squeeze 10 dB, angle error 1 mrad                acc 0.4919  target read 0.770  ppl there   2.636  TV to softmax 0.238
+  squeeze 10 dB, angle error 1 mrad, 1000 shots    acc 0.4927  target read 0.770  ppl there   2.638  TV to softmax 0.238
+  squeeze 10 dB, angle error 3 mrad                acc 0.4912  target read 0.770  ppl there   2.636  TV to softmax 0.238
+  squeeze 10 dB, angle error 3 mrad, 1000 shots    acc 0.4927  target read 0.770  ppl there   2.640  TV to softmax 0.238
+  squeeze 10 dB, angle error 10 mrad               acc 0.4902  target read 0.770  ppl there   2.639  TV to softmax 0.238
+  squeeze 10 dB, angle error 10 mrad, 1000 shots   acc 0.4924  target read 0.770  ppl there   2.640  TV to softmax 0.238
+  squeeze 20 dB, angle error 1 mrad                acc 0.4912  target read 0.913  ppl there   5.177  TV to softmax 0.090
+  squeeze 20 dB, angle error 1 mrad, 1000 shots    acc 0.4918  target read 0.913  ppl there   5.180  TV to softmax 0.091
+  squeeze 20 dB, angle error 3 mrad                acc 0.4928  target read 0.913  ppl there   5.177  TV to softmax 0.091
+  squeeze 20 dB, angle error 3 mrad, 1000 shots    acc 0.4920  target read 0.913  ppl there   5.184  TV to softmax 0.092
+  squeeze 20 dB, angle error 10 mrad               acc 0.4899  target read 0.913  ppl there   5.209  TV to softmax 0.103
+  squeeze 20 dB, angle error 10 mrad, 1000 shots   acc 0.4901  target read 0.913  ppl there   5.206  TV to softmax 0.105
+  squeeze 30 dB, angle error 1 mrad                acc 0.4904  target read 0.969  ppl there   7.374  TV to softmax 0.034
+  squeeze 30 dB, angle error 1 mrad, 1000 shots    acc 0.4924  target read 0.969  ppl there   7.378  TV to softmax 0.038
+  squeeze 30 dB, angle error 3 mrad                acc 0.4898  target read 0.969  ppl there   7.404  TV to softmax 0.054
+  squeeze 30 dB, angle error 3 mrad, 1000 shots    acc 0.4906  target read 0.969  ppl there   7.402  TV to softmax 0.056
+  squeeze 30 dB, angle error 10 mrad               acc 0.4748  target read 0.969  ppl there   7.927  TV to softmax 0.139
+  squeeze 30 dB, angle error 10 mrad, 1000 shots   acc 0.4751  target read 0.969  ppl there   7.980  TV to softmax 0.141
+  squeeze 40 dB, angle error 1 mrad                acc 0.4866  target read 0.990  ppl there   8.803  TV to softmax 0.042
+  squeeze 40 dB, angle error 1 mrad, 1000 shots    acc 0.4872  target read 0.990  ppl there   8.796  TV to softmax 0.045
+  squeeze 40 dB, angle error 3 mrad                acc 0.4753  target read 0.990  ppl there   9.400  TV to softmax 0.122
+  squeeze 40 dB, angle error 3 mrad, 1000 shots    acc 0.4773  target read 0.990  ppl there   9.334  TV to softmax 0.124
+  squeeze 40 dB, angle error 10 mrad               acc 0.4141  target read 0.990  ppl there  18.282  TV to softmax 0.352
+  squeeze 40 dB, angle error 10 mrad, 1000 shots   acc 0.4170  target read 0.990  ppl there  18.405  TV to softmax 0.354
+  dB below the top word, quantile over words 0.5: 69.7 (median over positions)
+  dB below the top word, quantile over words 0.99: 95.0 (median over positions)
+  dB below the top word, quantile over words 0.999: 104.7 (median over positions)
+  softmax mass within 5/10/20/40 dB of the top (median): [0.677, 0.808, 0.939, 0.994]

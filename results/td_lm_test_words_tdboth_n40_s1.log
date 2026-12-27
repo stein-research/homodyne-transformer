@@ -1,0 +1,4 @@
+words_tdboth_n40_s1: noiseless acc 0.4803 ppl 10.41
+  links shots   10: acc 0.4241 ppl 14.70
+  links shots   40: acc 0.4678 ppl 11.23
+  links shots  100: acc 0.4756 ppl 10.72

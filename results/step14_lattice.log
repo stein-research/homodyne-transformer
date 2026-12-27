@@ -1,0 +1,6 @@
+1. schedule: 102660 products on 207454 macronodes (2054 steps of 101), each macronode in at most one product, one angle each, both ends in one step, each source pair once; 2134 idle; 2.07 ms a reading at 10 ns a macronode
+2. exact covariance, steps 0-5 (300 products): |Var - v| <= 1.3e-15, |Cov(m,m') + c cos| <= 2.2e-15, |Cov| between products <= 0.0e+00; raw detector records of different products: |corr| up to 0.23
+2. exact covariance, steps 1027-1032 (300 products): |Var - v| <= 1.3e-15, |Cov(m,m') + c cos| <= 1.6e-15, |Cov| between products <= 0.0e+00; raw detector records of different products: |corr| up to 0.23
+3. end to end, 300 products x 4000 shots from the sources: z of the mean +0.028 (sd 1.012, 1 beyond 3); variance / Eq. (4) median 1.001 (0.911-1.102); corr between shots -0.0018, between products +0.0013; mean of 10 readings vs exact law: KS 0.0030 (5 % level 0.0055)
+4. gain_1pc_detector_B on every macronode: pair covariance off by up to 5.0e-03 c; covariance with other products up to 6.2e-06 c
+4. angle_0.01rad_detector_B on every macronode: pair covariance off by up to 5.0e-03 c; covariance with other products up to 6.2e-06 c
