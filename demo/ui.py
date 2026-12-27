@@ -65,7 +65,7 @@ def _bars(r):
             f'<span style="position:absolute;top:7px;height:2px;left:{W_ * lo[k]:.0f}px;width:{max(1, W_ * (hi[k] - lo[k])):.0f}px;'
             f'background:currentColor"></span>'
             f'<span style="position:absolute;top:0;height:15px;width:3px;left:{W_ * mean[k] - 1:.0f}px;background:currentColor">'
-            f'</span></span><span style="margin-left:6px;font-size:12px;color:{MUTED}">{float(r["exact"][k]):.3f}'
+            f'</span></span><span style="margin-left:6px;font-size:12px;color:{MUTED};white-space:nowrap">{float(r["exact"][k]):.3f}'
             f' &rarr; {float(mean[k]):.3f}</span></div>')
     return (f'<div style="font-size:12px;color:{MUTED};margin-bottom:3px">class probabilities: bar noiseless; black, read '
             f'from light ({r["shots"]} readings per product, {len(r["draws"])} draws: mean and 10&ndash;90 %)</div>'
@@ -91,7 +91,7 @@ def card(r, gold=None):
              f'({k.get("attention", 0):,} attention, {k.get("mlp", 0):,} MLP, {k.get("readout", 0):,} readout); one '
              f'reading of each: {r["bins"]:,} time bins, {r["ms"]:.2f} ms at 10 ns a bin</div>')
     return (f'<div style="display:flex;gap:28px;flex-wrap:wrap;font-family:sans-serif"><div style="flex:1 1 420px;'
-            f'min-width:0">{head}{body}</div><div style="flex:0 0 400px">{_bars(r)}</div></div>')
+            f'min-width:0">{head}{body}</div><div style="flex:0 0 460px">{_bars(r)}</div></div>')
 
 
 def explain(m, r):
@@ -193,7 +193,7 @@ def link():
             dw = (d + math.pi) % (2 * math.pi) - math.pi
             ax2.plot(math.degrees(dw), (m1 * m2).mean(), "ko", ms=7, label=f"mean of {len(m1):,} readings")
             ax2.set_xlabel("arg a − arg b (°)"), ax2.set_ylabel("⟨m m'⟩")
-            ax2.legend(fontsize=8, frameon=False, loc="upper left")
+            ax2.legend(fontsize=8, frameon=False, loc="upper center")
             for ax in (ax1, ax2):
                 for s in ("top", "right"):
                     ax.spines[s].set_visible(False)
