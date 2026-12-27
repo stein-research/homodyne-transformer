@@ -31,7 +31,7 @@ product, against 72.4 % and 27.2 % for the earlier Born-rule models trained with
 ![The cluster state as a cylinder of time bins](figures/cylinder.png)
 
 *The machine's light is one string of 10 ns time bins: a short delay links each bin to the next, a long delay to the
-bin N later, so wound N bins to a turn it is a lattice rolled into a cylinder that grows along time. One linked pair, read at the angles $\arg a$ and $-\arg b$, gives one product $\mathrm{Re}(a\bar b)$.*
+bin N later, so wound N bins to a turn it is a lattice rolled into a cylinder that grows along time. One linked pair, read at the angles arg a and −arg b, gives one product Re(a b*).*
 
 **One link, one product.** Two neighbouring bins of the cluster state form a link. Read by homodyne at the angles
 $\alpha = \arg a$ and $\beta = -\arg b$, its two outcomes satisfy
@@ -52,11 +52,11 @@ splitter) and checks the law:
 ```math
 w_{ij} = \frac{\big(\mathrm{Re}\langle q_i|k_j\rangle\big)^2}{\sum_{j'}\big(\mathrm{Re}\langle q_i|k_{j'}\rangle\big)^2}, \qquad
 \mathrm{MLP:}\ \ \mathrm{Re}\big[(W_1h)_d\,\overline{(W_2h)_d}\big], \qquad
-P_g \propto \sum_{b\in g}\Big|\sum_t x_{tb}\Big|^2 = \sum_{b\in g}\Big(\sum_t |x_{tb}|^2 + 2\sum_{t<u}\mathrm{Re}\big(x_{tb}\,\overline{x_{ub}}\big)\Big).
+P_g \propto \sum_{b\in g}\Big|\sum_t x_{tb}\Big|^2 = \sum_{b\in g}\Big(\sum_t |x_{tb}|^2 + 2\sum_{t\lt u}\mathrm{Re}\big(x_{tb}\,\overline{x_{ub}}\big)\Big).
 ```
 
 - **Attention** reads only the real part of each overlap: one detector setting instead of two.
-- **The readout** is read between words, $\mathrm{Re}(x_t\bar x_u)$ for $t<u$, so the two angles really differ.
+- **The readout** is read between words, $\mathrm{Re}(x_t\bar x_u)$ for $t \lt u$, so the two angles really differ.
 - **The computer** squares, sums, normalises and applies the matrices; with the denominators held, the noiseless model
   keeps exact word evidence on e-SNLI.
 - **Training with the links' noise** uses the exact law of the mean of $n$ readings (a difference of two $\chi^2$
