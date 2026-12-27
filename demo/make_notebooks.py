@@ -119,7 +119,9 @@ Train the paper's model with the links' noise (in training every product carries
 and the readout is read as word pairs), then read the test set and your own pairs from simulated light. The paper
 trains on all 549,367 training pairs for 20 epochs (about 2 hours on a laptop GPU); the default here is a quick run,
 100,000 pairs for 2 epochs, a few minutes on Colab's T4 GPU. The data cell downloads e-SNLI (about 200 MB) from its
-repository and checks every file's SHA-256 against `data/SHA256SUMS`. Use a GPU runtime (Runtime ▸ Change runtime
+repository and checks every file's SHA-256 against `data/SHA256SUMS`. While it trains, a bar shows the progress
+and the time left, and the loss and accuracy are drawn after each epoch; Colab's Stop button stops it and keeps the
+model as it was, to read in the demo below. Use a GPU runtime (Runtime ▸ Change runtime
 type ▸ T4 GPU).
 '''),
     code(SETUP),
@@ -137,16 +139,12 @@ EPOCHS = int(os.environ.get("HT_EPOCHS", EPOCHS))
 TAG = f"my_esnli_{MODEL}_n{N_TRAIN}_e{EPOCHS}_s{SEED}"
 cmd = [sys.executable, "-u", os.path.join("src", "core", "train_phase.py"), "--model", MODEL, "--data", "esnli",
        "--blocks", "2", "--epochs", str(EPOCHS), "--seed", str(SEED), "--n-train", str(N_TRAIN), "--tag", TAG]
-with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) as p:
-    for line in p.stdout:
-        print(line, end="")
-if p.returncode:
-    raise RuntimeError("training failed")'''),
+ui.train(cmd, ROOT)     # Stop (■) stops it and keeps the model as it was'''),
     md(r'''
 ## Read the test set from light
 
 Accuracy on the first `N` test pairs with every product read from simulated links, at 3 to 100 readings
-(`src/evaluation/step5_test.py`; the paper uses 2,048 pairs). The default quick run (2.5 minutes on a laptop GPU)
+(`src/evaluation/step5_test.py`; the paper uses 2,048 pairs). The default quick run (2.5 minutes on a laptop GPU, under 3 on Colab's T4)
 reached 57.6 % noiseless and 55.3 % at 10 readings on 512 pairs, against the paper's 77 % after 20 epochs on all
 pairs; the pattern is the same: a model trained with the links' noise loses little at 10 readings.
 '''),

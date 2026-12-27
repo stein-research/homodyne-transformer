@@ -41,4 +41,32 @@ if "--n-train" in sys.argv:
 src = (BT / "train.py").read_text().replace("from models import BHR, build, count",
                                             "from models import BHR, count\nbuild = models.build\nimport models")
 g = {"__name__": "__main__", "__file__": str(BT / "train.py"), "models": models}
-exec(compile(src, str(BT / "train.py"), "exec"), g)
+
+# Progress for the notebook: one line "@progress <step> <steps>" every 20 training steps (the learning-rate schedule
+# steps once a batch). Nothing about the training changes.
+import json  # noqa: E402
+import torch  # noqa: E402
+_step = torch.optim.lr_scheduler.LambdaLR.step
+_count = [-1]                                            # the schedule steps once when it is made
+
+
+def _progress(self, *a, **kw):
+    _count[0] += 1
+    if _count[0] > 0 and (_count[0] % 20 == 0 or _count[0] == g.get("steps")):
+        print(f"@progress {_count[0]} {g.get('steps')}", flush=True)
+    return _step(self, *a, **kw)
+
+
+torch.optim.lr_scheduler.LambdaLR.step = _progress
+try:
+    exec(compile(src, str(BT / "train.py"), "exec"), g)
+except KeyboardInterrupt:                                # stopped (the notebook's Stop): keep the model as it is
+    args, model, hist = g["args"], g.get("model"), g.get("hist", [])
+    if model is None:
+        raise
+    tag = args.tag or f"{args.data}_{args.model}_b{args.blocks}_s{args.seed}"
+    os.makedirs("results", exist_ok=True)
+    torch.save(model.state_dict(), f"results/{tag}.pt")
+    json.dump(dict(vars(args), tag=tag, stopped_at_step=_count[0], steps=g.get("steps"), history=hist,
+                   test_acc=hist[-1]["test_acc"] if hist else None), open(f"results/{tag}.json", "w"), indent=1)
+    print(f"{tag}: stopped at step {_count[0]} of {g.get('steps')}; the model as it was is saved", flush=True)

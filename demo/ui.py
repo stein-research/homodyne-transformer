@@ -246,3 +246,73 @@ def story(delay=0.03):
     go.on_click(run)
     display(W.VBox([prompt, W.HBox([which, shots]), seed, go, page]))
     run()
+
+
+def train(cmd, cwd):
+    """Run a training command (src/core/train_phase.py) and show it as it goes: a progress bar with the time left, the
+    log, and the loss and accuracy after each epoch. Colab's Stop (or Ctrl-C) stops the training and keeps the model
+    as it was; it can still be read in the demo."""
+    import re
+    import signal
+    import subprocess
+    import time
+    import matplotlib.pyplot as plt
+    bar = W.IntProgress(value=0, min=0, max=1, description="training", bar_style="warning",
+                        layout=W.Layout(width="520px"))
+    note = W.HTML()
+    log, plot = W.Output(), W.Output()
+    display(W.VBox([W.HBox([bar, note]), log, plot]))
+    hist, t0 = [], time.time()
+
+    def draw():
+        with plot:
+            plot.clear_output(wait=True)
+            fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 2.8))
+            ep = [h["epoch"] for h in hist]
+            a1.plot(ep, [h["loss"] for h in hist], "o-", color=ACCENT)
+            a1.set_xlabel("epoch"), a1.set_ylabel("training loss")
+            a2.plot(ep, [100 * h["dev"] for h in hist], "o-", color="#1c7ed6", label="dev")
+            a2.plot(ep, [100 * h["test"] for h in hist], "s--", color="#495057", label="test")
+            a2.set_xlabel("epoch"), a2.set_ylabel("accuracy, noiseless (%)"), a2.legend(frameon=False, fontsize=8)
+            for a in (a1, a2):
+                a.set_xticks(ep)
+                for sd in ("top", "right"):
+                    a.spines[sd].set_visible(False)
+            fig.tight_layout()
+            plt.show()
+
+    p = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        for line in p.stdout:
+            if line.startswith("@progress"):
+                k, n = map(int, line.split()[1:3])
+                bar.max, bar.value = n, k
+                el = time.time() - t0
+                left = el / k * (n - k) if k else 0
+                note.value = (f'<span style="font-family:sans-serif;font-size:13px">&nbsp;step {k:,} of {n:,} '
+                              f'({100 * k / n:.0f} %) &middot; {el / 60:.1f} min so far, about {left / 60:.1f} min left'
+                              f'</span>')
+                continue
+            with log:
+                print(line, end="")
+            m = re.match(r"epoch\s+(\d+) loss ([\d.]+) dev ([\d.]+) test ([\d.]+)", line)
+            if m:
+                hist.append(dict(epoch=int(m[1]), loss=float(m[2]), dev=float(m[3]), test=float(m[4])))
+                draw()
+        p.wait()
+    except KeyboardInterrupt:
+        p.send_signal(signal.SIGINT)
+        for line in p.stdout:
+            if not line.startswith("@progress"):
+                with log:
+                    print(line, end="")
+        p.wait()
+        bar.bar_style = "danger"
+        note.value = '<span style="font-family:sans-serif;font-size:13px">&nbsp;stopped; the model as it was is saved</span>'
+        return "stopped"
+    if p.returncode:
+        bar.bar_style = "danger"
+        raise RuntimeError("training failed")
+    bar.bar_style = "success"
+    note.value = f'<span style="font-family:sans-serif;font-size:13px">&nbsp;done in {(time.time() - t0) / 60:.1f} min</span>'
+    return "done"

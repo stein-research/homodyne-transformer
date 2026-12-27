@@ -38,7 +38,7 @@ $\alpha = \arg a$ and $\beta = -\arg b$, its two outcomes satisfy
 
 ```math
 \langle m\,m'\rangle = -c\,\cos(\arg a-\arg b), \qquad
-\widehat{\mathrm{Re}}(a\bar b) = -\frac{|a|\,|b|}{c}\,\frac1n\sum_{k=1}^{n} m_k\,m'_k ,
+\mathrm{Re}(a\bar b) \approx = -\frac{|a|\,|b|}{c}\,\frac1n\sum_{k=1}^{n} m_k\,m'_k ,
 ```
 
 with $c$ the link's known strength. The data enter only as detector angles: no gate and no feedforward. The computer
@@ -50,9 +50,17 @@ splitter) and checks the law:
 **Every product of the transformer is one such reading.**
 
 ```math
-w_{ij} = \frac{\big(\mathrm{Re}\langle q_i|k_j\rangle\big)^2}{\sum_{j'}\big(\mathrm{Re}\langle q_i|k_{j'}\rangle\big)^2}, \qquad
-\mathrm{MLP:}\ \ \mathrm{Re}\big[(W_1h)_d\,\overline{(W_2h)_d}\big], \qquad
-P_g \propto \sum_{b\in g}\Big|\sum_t x_{tb}\Big|^2 = \sum_{b\in g}\Big(\sum_t |x_{tb}|^2 + 2\sum_{t\lt u}\mathrm{Re}\big(x_{tb}\,\overline{x_{ub}}\big)\Big).
+w_{ij} = \frac{\big(\mathrm{Re}\langle q_i|k_j\rangle\big)^2}{\sum_{j'}\big(\mathrm{Re}\langle q_i|k_{j'}\rangle\big)^2}
+\qquad\text{(attention)}
+```
+
+```math
+\mathrm{Re}\big[(W_1h)_d\,\overline{(W_2h)_d}\big] \qquad\text{(MLP)}
+```
+
+```math
+P_g \propto \sum_{b\in g}\Big|\sum_t x_{tb}\Big|^2 = \sum_{b\in g}\Big(\sum_t |x_{tb}|^2 + 2\sum_{t\lt u}\mathrm{Re}\big(x_{tb}\,\overline{x_{ub}}\big)\Big)
+\qquad\text{(readout)}
 ```
 
 - **Attention** reads only the real part of each overlap: one detector setting instead of two.
