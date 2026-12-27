@@ -208,8 +208,10 @@ def link():
     draw()
 
 
-def story():
-    """A TinyStories model writes, its attention and MLP products read from light at the chosen readings."""
+def story(delay=0.03):
+    """A TinyStories model writes, word by word, its attention and MLP products read from light at the chosen
+    readings."""
+    import time
     prompt = W.Text(value="Once upon a time, there was a little", description="prompt", layout=W.Layout(width="760px"))
     which = W.Dropdown(options=[("TD-Born, trained with link noise", "words_td_n40_s0"),
                                 ("TD-Born, trained without noise", "words_td_s0"),
@@ -219,18 +221,28 @@ def story():
                               description="readings", layout=W.Layout(width="420px"))
     seed = W.BoundedIntText(value=0, min=0, max=10_000, description="seed", layout=W.Layout(width="160px"))
     go = W.Button(description="Write", button_style="warning", layout=W.Layout(width="160px"))
-    out = W.Output()
+    page = W.HTML()
+    style = '<div style="font-family:sans-serif;font-size:15px;line-height:1.7;max-width:760px">'
 
     def run(_=None):
-        out.clear_output()
-        with out:
-            print("writing ...")
-            text = hd.story(prompt.value, tag=which.value, shots=shots.value, seed=seed.value)
-            out.clear_output()
-            p = len(prompt.value)
-            display(HTML(f'<div style="font-family:sans-serif;font-size:15px;line-height:1.6;max-width:760px">'
-                         f'<b>{html.escape(text[:p])}</b>{html.escape(text[p:]).replace(chr(10), "<br>")}</div>'))
+        go.disabled = True
+        text = {"head": None, "body": ""}
+
+        def show(piece):
+            if text["head"] is None:
+                text["head"] = piece
+            else:
+                text["body"] += piece
+                time.sleep(delay)
+            page.value = (style + f"<b>{html.escape(text['head'])}</b>"
+                          + html.escape(text["body"]).replace("&lt;eos&gt;", "<i>[end]</i>").replace(chr(10), "<br>")
+                          + "</div>")
+        page.value = style + '<span style="color:#8a919a">loading the model ...</span></div>'
+        try:
+            hd.story(prompt.value, tag=which.value, shots=shots.value, seed=seed.value, live=show)
+        finally:
+            go.disabled = False
 
     go.on_click(run)
-    display(W.VBox([prompt, W.HBox([which, shots]), seed, go, out]))
+    display(W.VBox([prompt, W.HBox([which, shots]), seed, go, page]))
     run()

@@ -188,15 +188,24 @@ def test_pairs():
     return out
 
 
-def story(prompt="Once upon a time, there was a little", tag="words_td_n40_s0", shots=10, words=50, seed=0):
-    """A TinyStories model writes, every attention and MLP product read from simulated links at `shots` readings
-    (src/evaluation/td_story.py, temperature 0.8). The word models use the other code base (Writing Why's), so
-    they run in their own process."""
+def story(prompt="Once upon a time, there was a little", tag="words_td_n40_s0", shots=10, words=50, seed=0,
+          live=None):
+    """A TinyStories model writes, every attention and MLP product read from simulated links at `shots` readings (0:
+    noiseless), temperature 0.8 (src/evaluation/td_story.py). live(piece) is called with each new piece of text as it
+    is written. The word models use the other code base (Writing Why's), so they run in their own process."""
+    import json as _json
     import subprocess
-    cmd = [sys.executable, os.path.join(ROOT, "src", "evaluation", "td_story.py"), tag, "--prompt", prompt,
-           "--words", str(words), "--shots", str(shots), "--n", "1", "--seed", str(seed)]
-    out = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    if out.returncode:
-        raise RuntimeError(out.stderr[-2000:])
-    text = out.stdout.split("\n", 1)[1].strip()
-    return text
+    cmd = [sys.executable, "-u", os.path.join(ROOT, "src", "evaluation", "td_story.py"), tag, "--prompt", prompt,
+           "--words", str(words), "--shots", str(shots), "--n", "1", "--seed", str(seed), "--live"]
+    lines = []
+    with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as p:
+        for line in p.stdout:
+            if line.startswith("+"):
+                if live:
+                    live(_json.loads(line[1:]))
+            else:
+                lines.append(line)
+        err = p.stderr.read()
+    if p.returncode:
+        raise RuntimeError(err[-2000:])
+    return "".join(lines).split("\n", 1)[1].strip()

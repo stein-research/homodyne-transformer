@@ -24,6 +24,8 @@ p.add_argument("--temp", type=float, default=0.8)
 p.add_argument("--shots", type=int, default=0)
 p.add_argument("--n", type=int, default=2)
 p.add_argument("--seed", type=int, default=0)
+p.add_argument("--live", action="store_true", help="also print each new piece of text as it is written, one per "
+               "line as a JSON string (for the demo); the story is the same")
 a = p.parse_args()
 torch.set_num_threads(4)
 words, index = tinywords.vocab()
@@ -36,6 +38,9 @@ g = torch.Generator().manual_seed(a.seed)
 torch.manual_seed(a.seed)                     # the links' noise draws too
 for k in range(a.n):
     ids = [index.get(t, tinywords.UNK) for t in tinywords.tokens(a.prompt)]
+    said = tinywords.decode(ids, words).replace("\n\n", " <eos>")
+    if a.live:
+        print("+" + json.dumps(said), flush=True)
     with torch.no_grad():
         for _ in range(a.words):
             P = m.probs(torch.tensor([ids[-128:]]))[0, -1]
@@ -43,6 +48,10 @@ for k in range(a.n):
             P = P.clamp(min=0) ** (1 / a.temp)
             nxt = int(torch.multinomial(P / P.sum(), 1, generator=g))
             ids.append(nxt)
+            if a.live:
+                now = tinywords.decode(ids, words).replace("\n\n", " <eos>")
+                print("+" + json.dumps(now[len(said):] if now.startswith(said) else "\n" + now), flush=True)
+                said = now
             if nxt == tinywords.EOS:
                 break
     print(f"--- {a.tag}, sample {k + 1}{f', links {a.shots} readings' if a.shots else ''}")
