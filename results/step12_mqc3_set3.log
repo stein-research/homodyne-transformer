@@ -1,0 +1,39 @@
+.../site-packages/strawberryfields/apps/data/sample.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+esnli_NativeBorn-n40links-ap-pr_b2_s0_e20: 102660 products of one test pair
+.../site-packages/strawberryfields/program.py:732: UserWarning: The circuit consists of 10 disconnected components.
+  10/300 products (27 s)
+  20/300 products (54 s)
+  30/300 products (81 s)
+  40/300 products (108 s)
+  50/300 products (135 s)
+  60/300 products (162 s)
+  70/300 products (189 s)
+  80/300 products (216 s)
+  90/300 products (243 s)
+  100/300 products (270 s)
+  110/300 products (297 s)
+  120/300 products (324 s)
+  130/300 products (351 s)
+  140/300 products (378 s)
+  150/300 products (405 s)
+  160/300 products (432 s)
+  170/300 products (459 s)
+  180/300 products (486 s)
+  190/300 products (512 s)
+  200/300 products (539 s)
+  210/300 products (566 s)
+  220/300 products (594 s)
+  230/300 products (621 s)
+  240/300 products (649 s)
+  250/300 products (676 s)
+  260/300 products (703 s)
+  270/300 products (730 s)
+  280/300 products (757 s)
+  290/300 products (784 s)
+  300/300 products (811 s)
+A. 300 real products (100 each of attention, MLP, readout), 2000 shots each in mqc3/Strawberry Fields:
+   mean vs Re(a conj b): z mean +0.028, sd 1.039, |z|>3 0.003
+   variance / law: median 0.987 (5-95 %: 0.857-1.125); <m m'> / (-c cos): median 0.999
+   mean of 10 readings vs link_shots: KS 0.0038 (5 % level 0.0079); skew 0.018 vs 0.046
+B. one lattice program for the pair, one reading per product: 102660 links, 207454 macronodes (2054 steps of 101), 6.4 MB protobuf; products rebuilt from the program's angles: largest error 1.6e-16 of the largest product; at 10 ns per macronode 2.07 ms a reading, 20.7 ms for 10

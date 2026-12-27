@@ -19,7 +19,13 @@ else:
     ROOT = "homodyne-transformer"
 ROOT = os.path.abspath(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "demo"))
-import homodyne as hd'''
+try:
+    from google.colab import output
+    output.enable_custom_widget_manager()
+except ImportError:
+    pass
+import homodyne as hd, ui
+print("ready")'''
 
 
 def md(s):
@@ -38,99 +44,97 @@ def save(name, cells):
 
 demo = [
     md(r'''
-# Homodyne correlations as transformer products
+# Homodyne correlations as transformer products: interactive demo
 
 A transformer whose products are read from light. On a time-domain cluster state, two neighbouring 10 ns time bins
 form a **link**; read by homodyne detectors set to the angles $\arg a$ and $-\arg b$, its two outcomes $m, m'$ satisfy
 
 $$\langle m\,m'\rangle = -c\,\cos(\arg a - \arg b),$$
 
-so the mean of $n$ readings, times $-|a||b|/c$, estimates $\mathrm{Re}(a\bar b)$: one product of the model. The
-**TD-Born Transformer** reads every product of its attention, MLP and readout this way; the rest (squares, sums,
-matrices) is on the computer. Everything here is simulation: no quantum or optical hardware is used. From the paper
-*Homodyne Correlations as Transformer Products on a Time-Domain Cluster State*. Runs on a CPU in a few seconds a cell.
+so the mean of $n$ readings, times $-|a||b|/c$, gives $\mathrm{Re}(a\bar b)$: one product of the model. The
+**TD-Born Transformer** reads every product of its attention, MLP and readout this way; the rest is on the computer.
+Everything here is simulated, from the paper *Homodyne Correlations as Transformer Products on a Time-Domain Cluster
+State*. No training: the trained models come with the repository. Runs on a CPU; run the cells in order.
 '''),
     code(SETUP),
     md(r'''
-## 1. One link, drawn from the light
+## 1. One link
 
-Two squeezed modes (5 dB below the vacuum, 10 dB above in the other quadrature) meet on a 50:50 beam splitter, and
-each output is read by homodyne. The points are means over Gaussian draws of the light itself; the line is the law.
-At $\Delta = 0$ the outcomes are anti-correlated, at $90°$ independent, at $180°$ correlated.
+Move the two detector angles. Each dot is one reading of the two outcomes; their mean product follows the law.
 '''),
-    code('''delta, mean = hd.link_law(shots=4000, seed=0)'''),
+    code('''#@title One link, drawn from the light
+ui.link()'''),
     md(r'''
 ## 2. A sentence pair, read from light
 
-The first e-SNLI test pair (Appendix C of the paper). The cell downloads the e-SNLI test split (7 MB) and checks its
-SHA-256. Every product is the mean of 10 link readings, over 50 independent draws. The noiseless probabilities should
-read `0.0239 0.0149 0.9612`, and the pair should need 102,660 products: 2,054 steps of 101 time bins, 2.07 ms for one
-reading of each at 10 ns a bin (one shot of each; the 10 readings take ten such passes).
-'''),
-    code('''pairs = hd.test_pairs()
-premise, hypothesis, gold = pairs[0]
-m = hd.load("td")                       # trained with the links' noise, seed 0
-r = hd.read(m, premise, hypothesis, shots=10, draws=50, seed=0)
-print("noiseless", r["exact"].round(4), "(paper: [0.0239 0.0149 0.9612]) | gold:", gold, "| checksum", r["checksum"])
-hd.show(r)'''),
-    md(r'''
-The model is wrong here (the gold label is *neutral*); the light gives the model's own answer in almost every draw.
-The original Born Transformer, trained without the links' noise and reading its attention at two settings, is far
-less steady at 10 readings:
-'''),
-    code('''hd.show(hd.read(hd.load("original"), premise, hypothesis, shots=10))'''),
-    md('''
-## 3. Your own pair
+Is the hypothesis **entailed** by the premise, **neutral**, or a **contradiction** (e-SNLI)? Step through the test
+pairs with **◀ prev / next ▶**, draw one with **random**, or type your own and press **Read from light**. Choose the
+model and the readings per product. You get:
 
-Change the sentences or the number of readings and run again.
+- the noiseless answer, and how often the light gives the same answer over 50 independent draws;
+- per class, the noiseless probability (bar) and the probability read from light (black: mean and 10–90 % range);
+- the exact word evidence of the noiseless model (red for its answer, blue against), which sums to $P - b$;
+- how many products the pair sends to the light, and how long one reading of each takes at 10 ns a bin.
+
+Try the **original model** (trained without the links' noise, two detector settings) at 10 readings, then the
+TD-Born Transformer. The first time, the cell downloads the e-SNLI test split (7 MB) and checks its SHA-256.
 '''),
-    code('''PREMISE = "A man plays a guitar on a stage in front of a crowd."  #@param {type:"string"}
-HYPOTHESIS = "A man is performing music."  #@param {type:"string"}
-SHOTS = 10  #@param [3, 10, 20, 40, 100]
-MODEL = "td"  #@param ["td", "both", "plain", "original"]
-hd.show(hd.read(hd.load(MODEL), PREMISE, HYPOTHESIS, shots=SHOTS))'''),
+    code('''#@title The demo
+ui.demo()'''),
+    md(r'''
+## 3. A story, read from light
+
+A TinyStories word model (8,192 words) writes 50 words with every attention and MLP product read from the chosen
+number of readings. With 10 readings, the model trained with the links' noise keeps writing; the one trained without
+it loses the thread far sooner (Table 3: 42.2 % against 27.9 % next-word accuracy at 10 readings). Seed 0 and the first prompt give the first story of Appendix D of the paper.
+'''),
+    code('''#@title Write a story
+ui.story()'''),
     md(r'''
 ## 4. Over the test set
 
-The paper's Figure 4, from the saved tests in `results/` (`src/evaluation/step5_test.py` for e-SNLI,
-`src/core/td_lm.py test` for TinyStories): accuracy against readings per product, three seeds each.
+The paper's Figure 4, from the saved tests in `results/`: accuracy against readings per product, three seeds each.
 '''),
     code('''from IPython.display import Image
 Image(os.path.join(ROOT, "figures", "results.png"), width=900)'''),
     md(r'''
-## 5. Writing, read from light
+## Without widgets: check against the paper
 
-A TinyStories word model (8,192 words), trained with the links' noise, writes 50 words with every attention and MLP
-product read from 10 link readings (temperature 0.8, seed 0). The first story should match Appendix D of the paper,
-which begins "Once upon a time, there was a little boy named Tim. He had a cat."
+The first test pair in plain code. The noiseless probabilities should read `0.0239 0.0149 0.9612`, and the pair
+should need 102,660 products: 2,054 steps of 101 time bins, 2.07 ms for one reading of each (Appendix C).
 '''),
-    code('''PROMPT = "Once upon a time, there was a little"  #@param {type:"string"}
-SEED = 0  #@param {type:"integer"}
-print(hd.story(PROMPT, shots=10, seed=SEED))'''),
+    code('''premise, hypothesis, gold = hd.test_pairs()[0]
+r = hd.read(hd.load("td"), premise, hypothesis, shots=10, draws=50, seed=0)
+print("noiseless", r["exact"].round(4), "(paper: [0.0239 0.0149 0.9612]) | checksum", r["checksum"])
+print(f"{r['links']:,} products, {r['steps']:,} steps, {r['ms']:.2f} ms; same answer from light in {100 * r['agree']:.0f} % of draws")'''),
 ]
 
 train = [
     md(r'''
-# Train a TD-Born Transformer on e-SNLI
+# Train a TD-Born Transformer on e-SNLI, then read it from light
 
-Train the paper's model with the links' noise (every product a mean of 40 link readings in training, the readout read
-as word pairs), then read the test set from light at a few readings. The paper trains for 20 epochs (about 6 minutes
-an epoch on a laptop GPU); the default here is 2. The data cell downloads e-SNLI (about 200 MB) from its repository
-and checks every file's SHA-256 against `data/SHA256SUMS`. Use a GPU runtime.
+Train the paper's model with the links' noise (in training every product carries the noise of 40 link readings,
+and the readout is read as word pairs), then read the test set and your own pairs from simulated light. The paper
+trains on all 549,367 training pairs for 20 epochs (about 2 hours on a laptop GPU); the default here is a quick run,
+100,000 pairs for 2 epochs, a few minutes on Colab's T4 GPU. The data cell downloads e-SNLI (about 200 MB) from its
+repository and checks every file's SHA-256 against `data/SHA256SUMS`. Use a GPU runtime (Runtime ▸ Change runtime
+type ▸ T4 GPU).
 '''),
     code(SETUP),
     code('''#@title Data (downloads e-SNLI, about 200 MB, once, and checks it)
 hd.esnli.fetch()
 print("e-SNLI ready, SHA-256 checked")'''),
     code('''#@title Train
-MODEL = "NativeBorn-n40links-ap-pr"  #@param ["NativeBorn-n40links-ap-pr", "NativeBorn-n40both-ap-pr", "NativeBorn-ap", "NativeBorn-n40links-ap-rope-pr"]
-# n40links: one setting, trained with link noise (the paper's model); n40both: two settings; ap: no noise; rope: rotary
+MODEL = "NativeBorn-n40links-ap-pr"  #@param ["NativeBorn-n40links-ap-pr", "NativeBorn-ap", "NativeBorn-n40both-ap-pr"]
+# n40links: one detector setting, trained with link noise (the paper's model); ap alone: no noise; n40both: two settings
+N_TRAIN = 100000  #@param {type:"integer"}
 EPOCHS = 2  #@param {type:"integer"}
-EPOCHS = int(os.environ.get("HT_EPOCHS", EPOCHS))   # a quick test can set HT_EPOCHS
 SEED = 0  #@param {type:"integer"}
-TAG = f"my_esnli_{MODEL}_s{SEED}_e{EPOCHS}"
+N_TRAIN = int(os.environ.get("HT_N_TRAIN", N_TRAIN))   # a quick test can set these
+EPOCHS = int(os.environ.get("HT_EPOCHS", EPOCHS))
+TAG = f"my_esnli_{MODEL}_n{N_TRAIN}_e{EPOCHS}_s{SEED}"
 cmd = [sys.executable, "-u", os.path.join("src", "core", "train_phase.py"), "--model", MODEL, "--data", "esnli",
-       "--blocks", "2", "--epochs", str(EPOCHS), "--seed", str(SEED), "--tag", TAG]
+       "--blocks", "2", "--epochs", str(EPOCHS), "--seed", str(SEED), "--n-train", str(N_TRAIN), "--tag", TAG]
 with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) as p:
     for line in p.stdout:
         print(line, end="")
@@ -140,17 +144,20 @@ if p.returncode:
 ## Read the test set from light
 
 Accuracy on the first `N` test pairs with every product read from simulated links, at 3 to 100 readings
-(`src/evaluation/step5_test.py`; the paper uses 2,048 pairs).
+(`src/evaluation/step5_test.py`; the paper uses 2,048 pairs). A short run reaches less than the paper's 77 %, but
+the pattern is the same: a model trained with the links' noise loses little at 10 readings.
 '''),
     code('''N = 512  #@param {type:"integer"}
 out = subprocess.run([sys.executable, os.path.join("src", "evaluation", "step5_test.py"), TAG, "--n", str(N)],
                      cwd=ROOT, capture_output=True, text=True)
 print(out.stdout[-3000:] or out.stderr[-3000:])'''),
     md('''
-## Your own pair
+## Your model in the demo
+
+Your model is the first choice; the paper's models are there to compare.
 '''),
-    code('''mine = hd.load(TAG)
-hd.show(hd.read(mine, "A man plays a guitar on a stage in front of a crowd.", "A man is performing music.", shots=10))'''),
+    code('''#@title The demo, with your model
+ui.demo(models=[("your model", TAG)] + ui.MODELS)'''),
 ]
 
 save("demo.ipynb", demo)

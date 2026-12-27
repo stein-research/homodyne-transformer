@@ -70,8 +70,10 @@ Training overwrites the saved run of the same tag.
 | ideal-lattice check (App. C) | `src/machine/step14_lattice.py` | `step14_lattice.json` |
 | mqc3 cross-check (App. C) | `src/machine/step12_mqc3.py`, `step12_mqc3_dependence.py` | `step12_mqc3.json`, `step12_mqc3_dependence.npz` |
 
-`step12_mqc3_set2.json` is a second run of `step12_mqc3.py`, whose Strawberry Fields draws are not seeded; it is
-kept as run.
+The draws of Strawberry Fields in `step12_mqc3.py` are not seeded, so each run differs within its statistical
+spread. `step12_mqc3.json` and `step12_mqc3_set2.json` are the two runs the paper quotes (z of the means
+−0.02 / 0.90 and −0.003 / 0.94, mean / sd); `step12_mqc3_set3.json` is a third run, made from this repository
+(+0.03 / 1.04, variance ratio 0.99).
 
 ## The mqc3 cross-check
 
