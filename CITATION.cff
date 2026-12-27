@@ -5,6 +5,7 @@ type: software
 license: MIT
 repository-code: "https://github.com/stein-research/homodyne-transformer"
 version: "1.0"
+doi: "10.5281/zenodo.25696062"
 authors:
   - family-names: Tongloy
     given-names: Teerawat

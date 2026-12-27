@@ -11,6 +11,7 @@ Companion to the paper by Teerawat Tongloy<sup>1</sup>, Jiraporn Pongsopa<sup>2<
 | Train the model on e-SNLI with the links' noise, then read the test set from light (GPU; downloads the data) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/stein-research/homodyne-transformer/blob/main/demo/train.ipynb) |
 | Run it on your own computer, and reproduce the paper's tables, figures and checks | [docs/run-locally.md](docs/run-locally.md) |
 | Paper (preprint) | to be added |
+| Code archive | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25696062.svg)](https://doi.org/10.5281/zenodo.25696062) (all versions) |
 | Builds on | Writing Why, [doi:10.5281/zenodo.25572029](https://doi.org/10.5281/zenodo.25572029) ([code](https://github.com/stein-research/writing-why)) |
 
 ![The TD-Born Transformer and the time-domain machine that reads its products](figures/native_arch.png)
@@ -149,7 +150,7 @@ the saved data and the code, and take full responsibility for the content.
 
 Code: MIT ([`LICENSE`](LICENSE)). e-SNLI: MIT, its SNLI sentences CC BY-SA 4.0; TinyStories: CDLA-Sharing-1.0; the
 vocabularies derived from them keep those licences (see [`data/README.md`](data/README.md)). Please cite the paper
-([`CITATION.cff`](CITATION.cff)).
+([`CITATION.cff`](CITATION.cff)); the code is archived at Zenodo, [doi:10.5281/zenodo.25696062](https://doi.org/10.5281/zenodo.25696062).
 
 ## Contact
 
