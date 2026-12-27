@@ -110,7 +110,7 @@ def show(r, ax=None):
     import matplotlib.pyplot as plt
     fig = None
     if ax is None:
-        fig, ax = plt.subplots(figsize=(6.4, 2.3))
+        fig, ax = plt.subplots(figsize=(7.2, 2.6))
     cols = ["#2f7d4f", "#868e96", "#c92a2a"]
     y = np.arange(3)[::-1]
     ax.barh(y, r["exact"], color=cols, alpha=0.35, height=0.6)
@@ -123,8 +123,8 @@ def show(r, ax=None):
     ax.set_xlabel("probability")
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
-    ax.set_title(f"{r['model']}: bars noiseless; black, read from light at {r['shots']} readings "
-                 f"({len(r['draws'])} draws; same answer in {100 * r['agree']:.0f} %)", fontsize=9, loc="left")
+    ax.set_title(f"{r['model']}\nbars: noiseless; black: read from light at {r['shots']} readings per product, "
+                 f"{len(r['draws'])} draws, same answer in {100 * r['agree']:.0f} %", fontsize=9, loc="left")
     if fig is not None:
         fig.tight_layout()
         plt.show()
@@ -160,7 +160,7 @@ def link_law(shots=4000, seed=0, show_plot=True):
         dd = np.linspace(0, 2 * math.pi, 200)
         axs[0].plot(dd, -LINK_C * np.cos(dd), color="#d9480f", lw=2, label="$-c\\,\\cos\\Delta$ (the law)")
         axs[0].plot(delta, mean, "ko", ms=4, label=f"mean of {shots:,} draws")
-        axs[0].set_xlabel("$\\Delta$ = sum of the two angles")
+        axs[0].set_xlabel("$\\Delta = \\alpha+\\beta$, the two detector angles ($=\\arg a-\\arg b$)")
         axs[0].set_ylabel("$\\langle m\\,m'\\rangle$")
         axs[0].legend(fontsize=8, frameon=False)
         for ax, d, name in zip(axs[1:], (0, math.pi / 2, math.pi), ("0", "90°", "180°")):

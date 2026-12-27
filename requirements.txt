@@ -1,0 +1,7 @@
+# Versions are those the paper was run with (Python 3.12.3).
+numpy>=2.0            # 2.5.4
+torch>=2.2            # 2.11.0 (CUDA 12.8)
+matplotlib>=3.8       # 3.11.2
+
+# Only for the mqc3 cross-check (src/machine/step12_mqc3*.py), in a separate environment: docs/run-locally.md.
+# mqc3 1.0.0 is installed from its repository; it brings Strawberry Fields 0.23.0 and NumPy 2.2.
